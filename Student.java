@@ -9,7 +9,7 @@ public class Student {
         this.id = id;
         this.name = name;
         this.course = course;
-        this.cgpa = cgpa;
+        setCgpa(cgpa);
     }
 
     public int getId(){
