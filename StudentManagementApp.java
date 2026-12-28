@@ -10,6 +10,7 @@ public class StudentManagementApp {
         int choice = 0;
 
         do {
+            try {
             System.out.println("\n---Student Management System---");
             System.out.println("1. Add student into database");
             System.out.println("2. View All students");
@@ -110,19 +111,20 @@ public class StudentManagementApp {
                             while(true){
                                 System.out.println("Enter Student Cgpa: ");
                                 upcgpa = Double.parseDouble(sc.nextLine());
-                                System.out.println("Cgpa updated");
                                 if(upcgpa >= 0.0 && upcgpa <= 10.0){
                                     break;
                                 }
                                 System.out.println("Invalid Cgpa! Must be between 0.0 and 10.0");
                             }
                             s.setCgpa(upcgpa);
+                            System.out.println("Cgpa updated");
                             break;
 
                             default : System.out.println("Invalid update choice!");
                         }
+                        ischoose = true;
+                        break;
                 }
-                ischoose = true;
             }
             if(!ischoose){
                 System.out.println("Student id not found.");
@@ -144,8 +146,11 @@ public class StudentManagementApp {
             break;
             default : System.out.println("Invalid choice! Please choose 1 to 6");
             }
+        } catch (NumberFormatException e){
+            System.out.println("Invalid input! Please enter valid numeric values.");
+        }
         } while (choice != 6);
-
+    
         sc.close();
     }
 }
